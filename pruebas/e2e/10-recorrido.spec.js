@@ -253,7 +253,7 @@ test('4c. La profesional ve las ofertas con su % de encaje y solicita las dos', 
   await page.locator('.of-t', { hasText: /^Ingeniero\/a de tarde$/ }).locator('visible=true').first().click();
   await seVe(page, 'Tu encaje');
   await seVe(page, 'A 3 km de Salt');
-  await expect(page.locator('body')).toContainText('Te responde Marta, coordinador/a de empresa.');
+  await expect(page.locator('body')).toContainText('Te responde Marta, coordinador/a de la empresa.');
   await expect(page.locator('body')).not.toContainText('1 personas');
   await capturar(page, 'pro-13-oferta-detalle');
   await page.getByRole('button', { name: 'Solicitar esta oferta' }).click();

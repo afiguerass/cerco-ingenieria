@@ -136,7 +136,7 @@ const PROFESIONAL = {
   municipioBuscar: 'Salt',
   provincia: 'Girona',
   telefono: '600111222',
-  titulacion: 'Técnico Superior en Proyectos de Edificación',
+  titulacion: 'Grado en Ingeniería Industrial',
   resumen: 'Me gusta el trato con el cliente y trabajar con calma y orden.',
 };
 
