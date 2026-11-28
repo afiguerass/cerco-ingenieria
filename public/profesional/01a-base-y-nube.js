@@ -124,24 +124,33 @@ var APORTA = {
   C:'la precisión y el método, sin saltarse un protocolo'
 };
 
-/* Las mismas 15 preguntas que el test del panel de empresas:
+/* Las mismas 24 preguntas que el test del panel de empresas:
    así un candidato y un equipo se miden con la misma regla. */
 var PREG = [
-  ["Tomo decisiones rápidas, incluso bajo presión","Me gusta animar y motivar al equipo","Prefiero rutinas claras y previsibles","Reviso los detalles antes de dar algo por terminado"],
-  ["Me orienta más el resultado que el proceso","Conecto fácilmente con clientes y compañeros nuevos","Soy la persona en quien el equipo confía para mantener la calma","Sigo protocolos y normas con rigor"],
-  ["No tengo miedo de decir las cosas directamente","Hablo mucho y me gusta que el ambiente sea distendido","Evito el conflicto y busco la armonía del grupo","Prefiero tenerlo todo documentado y ordenado"],
-  ["Me aburro si no tengo retos constantes","Se me ocurren ideas nuevas con facilidad","Soy constante y no abandono fácilmente una tarea","Analizo bien antes de actuar, no voy con prisas"],
-  ["Tomo el control cuando nadie lidera","Disfruto siendo el centro de atención en reuniones de equipo","Me adapto bien a los cambios si se hacen con tiempo y explicación","Me molesta trabajar con información incompleta"],
-  ["Quiero ver resultados ya, no esperar","Convenzo mejor hablando que escribiendo","Escucho más de lo que hablo","Prefiero la calidad a la velocidad"],
-  ["Asumo riesgos con facilidad","Creo en el poder de las relaciones personales","Necesito sentirme seguro/a antes de cambiar de método","Me cuesta delegar si no estoy seguro/a de que lo harán bien"],
-  ["Puedo ser percibido/a como impaciente","Me distraigo fácilmente con conversaciones sociales","Me cuesta decir que no","Soy crítico/a conmigo mismo/a y con los demás"],
-  ["Prefiero marcar yo el ritmo del día","Me gusta improvisar más que planificar al detalle","Valoro mucho la lealtad al equipo","Prefiero hechos y datos antes que opiniones"],
-  ["Compito, incluso en cosas pequeñas","Inspiro confianza fácilmente a primera vista","Soy paciente con clientes/compañeros difíciles","Detecto errores que otros no ven"],
-  ["Voy directo al grano, sin rodeos","Me expreso con entusiasmo y gestos","Me cuesta trabajar bajo presión constante","Prefiero seguir un plan antes que improvisar"],
-  ["Asumo responsabilidad aunque sea difícil","Recuerdo nombres y detalles personales de la gente","Prefiero un entorno de trabajo estable y sin sorpresas","Verifico dos veces antes de entregar un trabajo"],
-  ["Me frustra la gente lenta para decidir","Prefiero trabajar acompañado/a que solo/a","Soy de confianza, hago lo que prometo","Tengo estándares altos, a veces demasiado exigentes"],
-  ["Me gusta tener el control de la situación","Tengo facilidad para hacer reír o animar","Me adapto al ritmo de los demás sin quejarme","Me incomoda cuando no siguen el procedimiento correcto"],
-  ["Quiero verme a mí mismo/a como líder del equipo","Me motiva sentirme valorado/a por los demás","Soy el pilar estable cuando hay tensión en la empresa","Prefiero la precisión a la rapidez"]
+  ["Decidido/a y directo/a","Sociable y entusiasta","Paciente y constante","Preciso/a y metódico/a"],
+  ["Exijo resultados","Convenzo con facilidad","Mantengo la calma","Reviso cada detalle"],
+  ["Competitivo/a","Optimista","Leal al equipo","Analítico/a"],
+  ["Tomo la iniciativa en obra o en proyecto","Animo el ambiente del equipo","Apoyo a mis compañeros","Cumplo la normativa al detalle"],
+  ["Atrevido/a ante los retos","Expresivo/a al hablar","Previsible y fiable","Cuidadoso/a con la calidad"],
+  ["Resuelvo rápido los problemas","Me relaciono bien con el cliente","Prefiero un ritmo estable","Necesito datos antes de decidir"],
+  ["Independiente","Espontáneo/a","Colaborador/a","Ordenado/a"],
+  ["Marco prioridades y plazos","Genero confianza","Escucho antes de hablar","Documento todo lo que hago"],
+  ["Firme en mis decisiones","Persuasivo/a","Conciliador/a","Riguroso/a"],
+  ["Me motiva ganar proyectos","Me motiva el reconocimiento","Me motiva un buen equipo","Me motiva hacerlo perfecto"],
+  ["Voy al grano","Me gusta presentar ideas","Busco el acuerdo","Compruebo los cálculos dos veces"],
+  ["Asumo riesgos","Improviso con soltura","Evito los cambios bruscos","Planifico paso a paso"],
+  ["Dirijo al equipo","Motivo al equipo","Sostengo al equipo","Asesoro técnicamente al equipo"],
+  ["Impaciente con la lentitud","Hablador/a","Tranquilo/a","Perfeccionista"],
+  ["Defiendo mi solución ante el cliente","Hago que el cliente se sienta escuchado","Me aseguro de que el cliente queda contento","Justifico cada decisión con datos"],
+  ["Enérgico/a","Alegre","Constante","Reflexivo/a"],
+  ["Con una incidencia, actúo ya","Con una incidencia, aviso y coordino","Con una incidencia, sigo el procedimiento","Con una incidencia, analizo la causa"],
+  ["Ambicioso/a","Comunicativo/a","Comprensivo/a","Objetivo/a"],
+  ["Negocio sin miedo","Hago contactos con facilidad","Cuido las relaciones de siempre","Preparo bien cada reunión"],
+  ["Prefiero mandar","Prefiero inspirar","Prefiero ayudar","Prefiero asegurarme"],
+  ["Rápido/a","Creativo/a","Sereno/a","Minucioso/a"],
+  ["Me frustra no decidir","Me frustra trabajar solo/a","Me frustra la tensión","Me frustran los errores"],
+  ["Exigente con los plazos","Flexible con los planes","Fiel a lo acordado","Exigente con la calidad"],
+  ["Me veo dirigiendo proyectos","Me veo representando a la empresa","Me veo como apoyo del equipo","Me veo como referente técnico"]
 ];
 
 /* Mismo cálculo que el panel: +2 a la frase con un 4, -1 a la del 1 */

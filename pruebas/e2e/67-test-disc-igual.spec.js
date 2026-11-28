@@ -15,7 +15,7 @@ const sobresale = (page, sel) => page.evaluate((sel) => {
 }, sel);
 
 async function revisar(page, opciones, tarjeta, siguiente, notas) {
-  for (let q = 0; q < 15; q++) {
+  for (let q = 0; q < 24; q++) {
     expect(await sobresale(page, opciones), `pregunta ${q + 1}`).toEqual([]);
     // con la tarjeta estrecha, como con la pantalla ampliada
     await page.evaluate((t) => { document.querySelector(t).style.maxWidth = '330px'; }, tarjeta);

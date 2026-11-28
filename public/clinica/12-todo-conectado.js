@@ -376,7 +376,7 @@
     herramienta('candidat', { t:'Ficha de un candidato', d:'Todo de una persona en una pantalla: vídeo, CV, experiencia, distancia y forma de trabajar, con las acciones para decidir.',
       pasos:['Abre cualquier candidato desde Candidatos.','Mira el vídeo y lee el CV sin descargarlo.','Marca «Me interesa» si quieres pensarlo: tienes 5 días laborables.','Invita a entrevista o descarta con un motivo: siempre recibe respuesta.'],
       nota:'La forma de trabajar (test) es orientativa: sirve para preparar la conversación, no para decidir por ti.', ir:"showScreen('portal')", boton:'Ir a Candidatos' });
-    herramienta('testdisc', { d:'15 preguntas, unos 5 minutos. Tu forma de trabajar y la de tu equipo, con la misma regla que los candidatos.',
+    herramienta('testdisc', { d:'24 preguntas, unos 6 minutos. Tu forma de trabajar y la de tu equipo, con la misma regla que los candidatos.',
       pasos:['Haz el test tú primero.','Comparte el enlace con tu equipo: lo hacen desde el móvil.','Con 3 test o más, CERCO lee cómo está repartido el equipo.','Al publicar una oferta te propone qué formas de trabajar encajan.'] });
     herramienta('stats', { t:'Estadísticas', badge:'', d:'Cuánto tardas en contestar, cuántas solicitudes llegan a entrevista y cómo está repartido tu equipo.',
       pasos:['Arriba, tu contratación: solicitudes, respuestas y tiempos.','Debajo, por qué descartas: te dice qué cambiar en la oferta.','Y tu equipo, cuando al menos 3 personas hayan hecho el test.'],

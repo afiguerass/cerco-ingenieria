@@ -75,7 +75,7 @@ function seiSols(){
 function seiHoy(p){
   var ent = S.sols.filter(function(s){ return s.estado === 'entrevista' && !esVisita(s); })[0];
   if(ent) return 'Lo más importante hoy: la entrevista con <b>' + esc(ent.clinicaNombre || 'la empresa') + '</b>. Confírmala y ensáyala con sus preguntas.' + seiLink('Abrirla', "cerrarSeimian(); ir('solicitud','" + esc(ent.id) + "')") + seiLink('Ensayar', "cerrarSeimian(); abrirHerramienta('ensayo','" + esc(ent.ofertaId) + "')");
-  if(!p.disc) return 'Lo primero es el test: sin él no puedes enviar solicitudes. Son 5 minutos.' + seiLink('Hacer el test', "cerrarSeimian(); abrirTest(false)");
+  if(!p.disc) return 'Lo primero es el test: sin él no puedes enviar solicitudes. Son unos 6 minutos.' + seiLink('Hacer el test', "cerrarSeimian(); abrirTest(false)");
   if(!p.video) return 'Graba tu vídeo de presentación (hasta 1 minuto): es lo que más hace que una empresa te conteste.' + seiLink('Ir a mi perfil', "cerrarSeimian(); ir('perfil')");
   if(!p.cv) return 'Sube tu CV: la empresa lo puede leer dentro de CERCO sin descargarlo.' + seiLink('Ir a mi perfil', "cerrarSeimian(); ir('perfil')");
   var viv = S.sols.filter(function(s){ return ['enviada','vista'].indexOf(s.estado) > -1; }).length;
@@ -96,7 +96,7 @@ function seiExtra(tema, p){
   if(tema === 'neto') return 'Te paso cualquier sueldo bruto anual a lo que cobrarías cada mes, en 12 o 14 pagas.' + seiLink('Abrir Sueldo neto', "cerrarSeimian(); abrirHerramienta('neto')");
   if(tema === 'comparar') return 'Puedes poner hasta 3 ofertas lado a lado: sueldo neto, distancia, contrato y cómo responde cada empresa.' + seiLink('Comparar ofertas', "cerrarSeimian(); abrirHerramienta('comparar')");
   if(tema === 'mensaje') return 'Te escribo tres versiones del mensaje para la empresa con lo que ellos buscan y lo que tú aportas; tú eliges y retocas.' + seiLink('Escribir mensaje', "cerrarSeimian(); abrirHerramienta('mensaje')");
-  if(tema === 'test') return 'El test tiene 15 preguntas. Puntúas cada frase del 1 al 4 y puedes repetir nota: lo que cuenta es la diferencia entre unas frases y otras, así que poner lo mismo a todo no suma. No hay respuestas buenas: cada empresa busca formas de trabajar distintas. Puedes repetirlo una vez sin esperar y después cada ' + DISC_ESPERA_DIAS + ' días; la empresa ve cuántas veces lo has cambiado.';
+  if(tema === 'test') return 'El test tiene 24 preguntas. Puntúas cada frase del 1 al 4 y puedes repetir nota: lo que cuenta es la diferencia entre unas frases y otras, así que poner lo mismo a todo no suma. No hay respuestas buenas: cada empresa busca formas de trabajar distintas. Puedes repetirlo una vez sin esperar y después cada ' + DISC_ESPERA_DIAS + ' días; la empresa ve cuántas veces lo has cambiado.';
   if(tema === 'priv') return 'Las empresas ven tu perfil completo (nombre, vídeo, CV y contacto) <b>solo cuando les envías una solicitud</b>, o si CERCO te presenta y tú lo has activado. En Perfil → Ajustes eliges quién puede verte y puedes ocultarte de empresas concretas, por ejemplo donde trabajas ahora. También puedes eliminar tu cuenta y tus datos cuando quieras.' + seiLink('Ir a Ajustes', "cerrarSeimian(); ir('perfil'); setTimeout(function(){ pfIr('pf-ajustes'); }, 300)");
   if(tema === 'rebote') return 'Si una empresa te dice que no, CERCO puede presentarte a otra cercana que busca tu profesión, para que no empieces de cero. Tú decides en Perfil → Ajustes: que te pregunte antes, que lo haga solo o que no lo haga. La nueva empresa nunca sabe que vienes de un «no».' + seiLink('Ir a Ajustes', "cerrarSeimian(); ir('perfil'); setTimeout(function(){ pfIr('pf-ajustes'); }, 300)");
   if(tema === 'video') return 'Para tu vídeo de presentación, tres ideas bastan:<br>1. Quién eres y qué haces («Soy Laia, delineante BIM con 4 años en una ingeniería»).<br>2. Qué se te da mejor, con un ejemplo real.<br>3. Qué buscas ahora (horario, tipo de empresa).<br>Luz de frente, móvil a la altura de los ojos y sin leer. Después puedes recortarlo y elegir la portada.' + seiLink('Ir a mi perfil', "cerrarSeimian(); ir('perfil')");
@@ -148,7 +148,7 @@ function seiTema(tema, pregunta){
     if(ex) r = ex;
     else if(!tema) r = 'Eso no lo sé contestar con seguridad, y prefiero decírtelo a inventarlo. ' + seiQuien();
     else if(tema === 'salario') r = seiSalario();
-    else if(tema !== 'mejorar' && !d) r = 'Primero necesito tu test de personalidad: son 5 minutos. <button class="sei-link" onclick="cerrarSeimian(); abrirTest(false)">Hacer el test</button>';
+    else if(tema !== 'mejorar' && !d) r = 'Primero necesito tu test de personalidad: son unos 6 minutos. <button class="sei-link" onclick="cerrarSeimian(); abrirTest(false)">Hacer el test</button>';
     else if(tema === 'ofertas') r = seiOfertas(d);
     else if(tema === 'entrevista') r = seiEntrevista(d);
     else if(tema === 'mejorar') r = seiMejorar(p);

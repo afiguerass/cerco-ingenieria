@@ -402,7 +402,7 @@ var tourSteps_ofertes = [
   { selector: '#tc-candidat', title: "2 · Ver encaje de un candidato",
     text: "Ves el vídeo y el CV a la vez, el resultado de su test y por qué le sale ese porcentaje. Todo explicado, sin misterios.", pos: 'bottom', screen: 'herramientas' },
   { selector: '#tc-testdisc', title: "3 · Test de personalidad DISC",
-    text: "15 preguntas, tres minutos. Sin el test de tu equipo no podemos saber qué perfil os falta, así que este paso es imprescindible.", pos: 'bottom', screen: 'herramientas' },
+    text: "24 preguntas, unos seis minutos. Sin el test de tu equipo no podemos saber qué perfil os falta, así que este paso es imprescindible.", pos: 'bottom', screen: 'herramientas' },
 
   { selector: '#tc-stats', title: "4 · Análisis del equipo",
     text: "Seimian analiza la personalidad de toda tu plantilla y te dice qué perfil falta, para que sepas a quién buscar en la próxima contratación.", pos: 'bottom', screen: 'herramientas' },

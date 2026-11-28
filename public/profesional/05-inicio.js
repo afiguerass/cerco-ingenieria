@@ -16,7 +16,7 @@ function pasosCandidato(){
       sub: p.profesion ? p.profesion + (p.ciudad ? ' · ' + p.ciudad : '') : 'Profesión, experiencia y dónde vives',
       btn:'Completar', acc:'editarPerfil()' },
     { ok: !!p.disc, tit:'Haz tu test de personalidad',
-      sub: p.disc ? 'Hecho — eres ' + NOMBRE[p.disc.dom].toLowerCase() + ' con rasgo ' + NOMBRE[p.disc.sec].toLowerCase() : 'Son 5 minutos. Sin él no puedes solicitar ofertas',
+      sub: p.disc ? 'Hecho — eres ' + NOMBRE[p.disc.dom].toLowerCase() + ' con rasgo ' + NOMBRE[p.disc.sec].toLowerCase() : 'Son unos 6 minutos. Sin él no puedes solicitar ofertas',
       btn:'Hacer el test', acc:'abrirTest(false)' },
     { ok: !!p.video, tit:'Graba tu vídeo de presentación',
       sub: p.video ? 'Hecho — es lo primero que ve la empresa' : 'Hasta 1 minuto. Es lo primero que ve la empresa',
@@ -76,7 +76,7 @@ function clinicasRecomendadas(){
 }
 function mensajeSeimianC(rec){
   var p = S.perfil || {};
-  if(!p.disc) return 'Cuando hagas el test te diré qué empresas buscan justo tu forma de trabajar. Son 5 minutos.';
+  if(!p.disc) return 'Cuando hagas el test te diré qué empresas buscan justo tu forma de trabajar. Son unos 6 minutos.';
   if(!hayReales()) return 'Todavía no hay empresas con ofertas publicadas. En cuanto las haya, te digo cuáles te convienen y por qué.';
   if(!rec.length) return 'Ahora mismo no hay empresas nuevas de tu profesión que no hayas solicitado. Te aviso cuando se publique una.';
   var l = rec[0].lejos;

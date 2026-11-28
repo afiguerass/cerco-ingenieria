@@ -749,7 +749,7 @@ function compartirWhatsapp(){
   var link = (typeof buildInviteLink === 'function') ? buildInviteLink() : null;
   if(!link){ if(typeof showToast==='function') showToast('Pon antes el nombre de tu empresa'); return; }
   var txt = 'Hola, estamos usando CERCO para conocer mejor cómo trabajamos en equipo. '
-          + '¿Puedes hacer este test? Son 5 minutos y al final te da un código: pásamelo y ya está.\n\n' + link;
+          + '¿Puedes hacer este test? Son unos 6 minutos y al final te da un código: pásamelo y ya está.\n\n' + link;
   window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
 }
 

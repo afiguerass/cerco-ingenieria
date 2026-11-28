@@ -154,7 +154,7 @@
       + (min < 15 ? 'La forma de trabajar con menos presencia es ' + CDB.NOMBRE[fl] + ' (' + fl + ').' : 'Está bastante repartido, sin huecos claros.')
       + '<br><span style="color:#6B7280;font-size:12.5px;">Úsalo para preparar la conversación con un candidato, no para descartar a nadie: el test describe un estilo, no predice quién trabajará mejor.</span>';
   }
-  function rTest(){ return 'El test tiene 15 preguntas con 4 frases cada una; cada frase se puntúa del 1 al 4 y se puede repetir nota. Lo que cuenta es la diferencia entre frases, así que poner un 4 a todo no sube nada. Las frases salen en un orden distinto para cada persona. Si alguien deja casi todo igual, sale «Perfil sin definir» y no cuenta en el equipo hasta que lo repase.'; }
+  function rTest(){ return 'El test tiene 24 preguntas con 4 frases cada una; cada frase se puntúa del 1 al 4 y se puede repetir nota. Lo que cuenta es la diferencia entre frases, así que poner un 4 a todo no sube nada. Las frases salen en un orden distinto para cada persona. Si alguien deja casi todo igual, sale «Perfil sin definir» y no cuenta en el equipo hasta que lo repase.'; }
   function rGuardados(){ var n = 0; try{ n = (leer('cerco_cand_guardados', []) || []).length; }catch(x){} return (n ? 'Tienes ' + n + ' candidato' + (n === 1 ? '' : 's') + ' guardado' + (n === 1 ? '' : 's') + '.' : 'Aún no has guardado a nadie. En cada tarjeta y en la ficha tienes el marcador para guardar.') + '<br>' + btn('Ver guardados', cerrar() + "showScreen('portal');setTimeout(function(){try{verGuardados()}catch(x){}},350)"); }
 
   window.respuestaSeimian = function(pregunta){
@@ -174,7 +174,7 @@
       if(/acogida|primer dia|incorpora|onboarding|rotacion|se van|se marchan|reten/.test(q)) return rAcogida();
       if(/guardad/.test(q)) return rGuardados();
       if(/como funciona el test|repetir (nota|numero)|trampa|sin perfil/.test(q)) return rTest();
-      if(/enlace|invitar|codigo/.test(q)) return 'En Mi equipo tienes el enlace para tu gente. Lo abren, hacen el test (5 minutos) y el resultado te llega solo; si no hay conexión, te pasan un código que pegas ahí mismo.' + '<br>' + btn('Ir a Mi equipo', cerrar() + "showScreen('equipo')");
+      if(/enlace|invitar|codigo/.test(q)) return 'En Mi equipo tienes el enlace para tu gente. Lo abren, hacen el test (6 minutos) y el resultado te llega solo; si no hay conexión, te pasan un código que pegas ahí mismo.' + '<br>' + btn('Ir a Mi equipo', cerrar() + "showScreen('equipo')");
       if(/oferta|publicar|puesto|vacante|no (recibo|llegan|me llegan)|pocas solicitudes|mejorar/.test(q)) return rOfertas();
       if(/equipo|plantilla|disc|composici|falta|perfil/.test(q)) return rEquipo();
       if(/candidat|solicitud|curriculum|\bcv\b|encaje/.test(q)){ var n = cands().length; return n ? 'Tienes ' + n + ' solicitud' + (n === 1 ? '' : 'es') + ', ' + esperan().length + ' esperando respuesta. ' + 'Pregúntame «¿a quién entrevisto primero?» y te los ordeno con el porqué.' : 'Aún no has recibido solicitudes reales. Los perfiles de la pantalla de Candidatos marcados como ejemplo son de muestra.'; }

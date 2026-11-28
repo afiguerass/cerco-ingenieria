@@ -736,8 +736,8 @@ function seimianInvitar(){
   var txt = 'Te he copiado el enlace. Pégalo en el grupo de WhatsApp de la empresa:<br><br>'
           + '<span style="font-size:11.5px;color:#4B5563;word-break:break-all;">' + _esc(link) + '</span><br><br>'
           + (directe
-              ? 'Cada persona lo abre, pone su nombre y hace el test en 3 minutos. El resultado te llega <b>solo</b>, sin que tengan que enviarte nada.'
-              : 'Cada persona lo abre, pone su nombre y hace el test en 3 minutos. Ahora mismo no hay conexión con la nube, así que al acabar te devolverán un <b>código</b> que tú pegas en Mi equipo. Si entras con tu cuenta, el resultado te llegará solo.');
+              ? 'Cada persona lo abre, pone su nombre y hace el test en unos 6 minutos. El resultado te llega <b>solo</b>, sin que tengan que enviarte nada.'
+              : 'Cada persona lo abre, pone su nombre y hace el test en unos 6 minutos. Ahora mismo no hay conexión con la nube, así que al acabar te devolverán un <b>código</b> que tú pegas en Mi equipo. Si entras con tu cuenta, el resultado te llegará solo.');
   _seimianDiu('¿Cómo invito a mi equipo?', txt, function(){
     try {
       if(navigator.clipboard && navigator.clipboard.writeText){

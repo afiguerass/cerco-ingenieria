@@ -21,8 +21,8 @@ function notaPara(opciones, pregunta, letra) {
 // Test DISC del lado empresa (index.html). ctx: 'onboarding' o 'testdisc'.
 async function contestarTestClinica(page, ctx, opciones) {
   const cont = page.locator(`#options-container-${ctx}`);
-  for (let q = 0; q < 15; q++) {
-    await expect(page.locator(`#progress-label-${ctx}`)).toHaveText(`Pregunta ${q + 1} de 15`);
+  for (let q = 0; q < 24; q++) {
+    await expect(page.locator(`#progress-label-${ctx}`)).toHaveText(`Pregunta ${q + 1} de 24`);
     for (let k = 0; k < 4; k++) {
       const nota = notaPara(opciones, q, LETRAS[k]);
       await cont.locator(`.option[data-k="${k}"] .tag-btn`).nth(nota - 1).click();
@@ -33,8 +33,8 @@ async function contestarTestClinica(page, ctx, opciones) {
 
 // Test DISC del lado profesional (candidato.html).
 async function contestarTestProfesional(page, opciones) {
-  for (let q = 0; q < 15; q++) {
-    await expect(page.locator('#t-lbl')).toHaveText(`Pregunta ${q + 1} de 15`);
+  for (let q = 0; q < 24; q++) {
+    await expect(page.locator('#t-lbl')).toHaveText(`Pregunta ${q + 1} de 24`);
     for (let k = 0; k < 4; k++) {
       const nota = notaPara(opciones, q, LETRAS[k]);
       await page.locator(`#t-ops .opt[data-k="${k}"] button`).nth(nota - 1).click();

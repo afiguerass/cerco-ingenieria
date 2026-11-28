@@ -191,7 +191,7 @@ test('4. La profesional se registra y hace el test («sin perfil» y después su
   await capturar(page, 'pro-07-test-sin-perfil');
 
   // Repasa las preguntas y ahora sí distingue → perfil C con rasgo I
-  await page.getByRole('button', { name: 'Repasar 15 preguntas' }).click();
+  await page.getByRole('button', { name: 'Repasar 24 preguntas' }).click();
   await A.contestarTestProfesional(page, { pesos: { D: 1, I: 3, S: 2, C: 4 } });
   await seVe(page, 'Concienzudo con rasgo influyente');
   await capturar(page, 'pro-08-test-resultado');
