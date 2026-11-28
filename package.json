@@ -1,0 +1,18 @@
+{
+  "name": "cerco-ingenieria",
+  "private": true,
+  "description": "CERCO Ingeniería: plataforma de selección de personal para empresas de ingeniería",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:pruebas": "vite build --mode pruebas --outDir dist-pruebas",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.3.8"
+  },
+  "dependencies": {
+    "firebase": "10.12.0"
+  }
+}

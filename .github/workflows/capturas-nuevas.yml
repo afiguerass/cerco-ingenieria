@@ -1,0 +1,45 @@
+# Genera las capturas de referencia de las pruebas (pruebas/capturas/) en los
+# ordenadores de GitHub y las guarda en el repositorio.
+#
+# Se lanza a mano: pestaña «Actions» → «Capturas nuevas» → «Run workflow».
+# Úsalo la primera vez y cada vez que cambies a propósito cómo se ve una pantalla.
+name: Capturas nuevas
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  capturas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            pruebas/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Instalar dependencias
+        run: |
+          npm ci
+          npm ci --prefix pruebas
+          npx --prefix pruebas playwright install --with-deps chromium
+      - name: Hacer las capturas
+        run: npm run capturas:nuevas --prefix pruebas
+      - name: Guardarlas en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add pruebas/capturas
+          git diff --cached --quiet && echo "Sin cambios en las capturas" && exit 0
+          git commit -m "Capturas de referencia nuevas [skip ci]"
+          git push
