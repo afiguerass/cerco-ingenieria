@@ -364,7 +364,7 @@ test('5b. La empresa envía el contrato y marca el plan de acogida', async () =>
   await seVe(page, 'contrato-prueba.pdf', { exact: false });
   await expect(page.locator('body')).toContainText('1 de 8 hechos');
   // Marca un paso del plan de acogida
-  await page.getByText('Uniforme, taquilla y acceso al programa de la empresa preparados.').locator('visible=true').first().click();
+  await page.getByText('Ordenador, licencias de software y acceso al programa de la empresa preparados.').locator('visible=true').first().click();
   await expect(page.locator('body')).toContainText('2 de 8 hechos');
   await capturar(page, 'clinica-19-contrato-y-acogida', { centrar: page.getByText('Plan de acogida · primeros 90 días').locator('visible=true').first() });
   // Inicio avisa del contrato enviado que Laura aún no ha confirmado; al pulsar, se abre su ficha
