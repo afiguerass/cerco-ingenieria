@@ -328,7 +328,7 @@ function _pintarInicioBase(){
       sub: r.clinica ? r.clinica : 'Nombre, dirección y especialidades',
       btn:'Completar', scr:'onboarding' },
     { ok: r.miDiscHecho, tit:'Haz tu test de personalidad',
-      sub: r.miDiscHecho ? 'Hecho — ya contamos tu perfil en el equipo' : 'Son 5 minutos. Es la base de todo lo demás',
+      sub: r.miDiscHecho ? 'Hecho — ya contamos tu perfil en el equipo' : 'Son unos 6 minutos. Es la base de todo lo demás',
       btn:'Hacer el test', scr:'testdisc' },
     { ok: r.miembros > 1, tit:'Invita a tu equipo',
       sub: r.miembros > 1 ? (r.miembros + ' personas con el test hecho') : 'Envíales el enlace y añade sus resultados',
