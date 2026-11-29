@@ -74,18 +74,29 @@ window.Nube = {
 
   /* --- entrar amb el compte de Google --- */
   entrarConGoogle: function(){
-    return this.cargar().then(function(ok){
-      if(!ok) return Promise.reject({code:'sin-nube'});
+    var self = this;
+    var abrir = function(){
       var prov = new firebase.auth.GoogleAuthProvider();
       prov.setCustomParameters({ prompt: 'select_account' });
       return firebase.auth().signInWithPopup(prov).catch(function(x){
         var c = (x && x.code) || '';
-        // Si el navegador bloqueja la finestra, ho fem redirigint
+        // Si el navegador bloquea la ventana, lo hacemos redirigiendo
         if(c === 'auth/popup-blocked' || c === 'auth/operation-not-supported-in-this-environment'){
           return firebase.auth().signInWithRedirect(prov).then(function(){ return null; });
         }
         return Promise.reject(x);
       });
+    };
+    // Safari (iPhone) solo deja abrir la ventana de Google en el mismo instante
+    // del toque. Si Firebase ya está listo, la abrimos ya, sin esperar a nada más.
+    if(window.__cercoFirebaseListo && window.firebase && firebase.auth){
+      try{ if(!firebase.apps.length) firebase.initializeApp(window.CERCO_FB); self.lista = true; }catch(e){}
+      try{ self.cargar(); }catch(e){}
+      return abrir();
+    }
+    return this.cargar().then(function(ok){
+      if(!ok) return Promise.reject({code:'sin-nube'});
+      return abrir();
     });
   },
   resultadoRedireccion: function(){

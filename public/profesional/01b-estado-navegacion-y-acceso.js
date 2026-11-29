@@ -194,8 +194,7 @@ function registrar(){
 function google(errId){
   error(errId, '');
   if(!unaVez('google', 1000)) return;
-  Nube.cargar().then(function(ok){
-    if(!ok) throw {code:'sin-nube'};
+  var abrir = function(){
     var prov = new firebase.auth.GoogleAuthProvider();
     prov.setCustomParameters({prompt:'select_account'});
     return firebase.auth().signInWithPopup(prov).catch(function(x){
@@ -204,7 +203,21 @@ function google(errId){
         return firebase.auth().signInWithRedirect(prov);
       throw x;
     });
-  }).catch(function(x){
+  };
+  // Safari (iPhone) solo deja abrir la ventana de Google en el mismo instante
+  // del toque: si Firebase ya está listo, la abrimos ya, sin esperar a nada más.
+  var paso;
+  if(window.__cercoFirebaseListo && window.firebase && firebase.auth){
+    try{ if(!firebase.apps.length) firebase.initializeApp(window.CERCO_FB); }catch(e){}
+    try{ Nube.cargar(); }catch(e){}
+    paso = abrir();
+  } else {
+    paso = Nube.cargar().then(function(ok){
+      if(!ok) throw {code:'sin-nube'};
+      return abrir();
+    });
+  }
+  paso.catch(function(x){
     var c = (x && x.code) || '';
     if(c === 'auth/popup-closed-by-user' || c === 'auth/cancelled-popup-request' || c === 'auth/user-cancelled') return;
     error(errId, traducirError(x));
